@@ -15,27 +15,13 @@ export interface Point3D {
 export interface GestureDefinition {
   id: GestureId;
   order: string;
-  symbol: string;
-  gestureName: string;
-  shortHint: string;
-  detailGuide: string;
-}
-
-export interface CustomNoteContent {
-  title: string;
-  message: string;
-}
-
-export interface QuestConfig {
-  recipientName: string;
-  senderName: string;
-  headerTagline: string;
-  introSubtitle: string;
-  notes: Record<GestureId, CustomNoteContent>;
-  finalLetterTitle: string;
-  finalLetterGreeting: string;
-  finalLetterBody: string;
-  finalLetterSignoff: string;
+  label: string;
+  category: 'Single hand' | 'Two hands';
+  hint: string;
+  description: string;
+  criteria: string[];
+  /** Nominal confidence reported by the rule-based classifier. */
+  confidence: number;
 }
 
 export interface DetectionFrame {
